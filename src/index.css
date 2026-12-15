@@ -1,0 +1,31 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.tab-container {
+  display: flex;
+  border-bottom: 1px solid #ccc;
+}
+
+.tab-heading {
+  padding: 10px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.tab-heading:hover {
+  border: 1px solid #ccc;
+  border-bottom: none;
+}
+
+.tab-body {
+  padding: 10px;
+  border: 1px solid #ccc;
+  min-height: 200px;
+}
