@@ -75,7 +75,12 @@ const TabForm = () => {
     ];
 
     const handleTabClick = (index) => {
-        setActiveTab(index);
+
+        const isValid = tabs[activeTab].validate();
+
+        if (isValid) {
+            setActiveTab(index)
+        }
     };
 
     const handleNextClick = () => {
