@@ -1,9 +1,40 @@
 import React from "react"
 
-const Settings = () => {
+const Settings = ({ data, setFormData }) => {
+
+    const { theme } = data;
+
+    const handleDataChange = (theme) => {
+
+        setFormData({
+            ...data,
+            theme: theme
+        })
+    }
     return (
         <div>
-            Settings
+            <div>
+                <label>
+                    <input
+                        type="radio"
+                        name="mode"
+                        checked={theme === 'dark'}
+                        onChange={() => handleDataChange('dark')}
+                    />
+                    Dark Mode
+                </label>
+            </div>
+            <div>
+                <label>
+                    <input
+                        type='radio'
+                        name='mode'
+                        checked={theme === 'light'}
+                        onChange={() => handleDataChange('light')}
+                    />
+                    Light Mode
+                </label>
+            </div>
         </div>
     )
 }

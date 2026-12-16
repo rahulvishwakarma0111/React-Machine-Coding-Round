@@ -6,19 +6,71 @@ import Interests from "./Interest"
 const TabForm = () => {
 
     const [activeTab, setActiveTab] = useState(0);
+    const [formData, setFormData] = useState({
+        name: '',
+        age: '',
+        email: '',
+        interest: ['coding', 'music'],
+        theme: 'dark'
+    });
+
+    const [errors, setErrors] = useState({
+        name: '',
+        age: '',
+        email: '',
+        interest: ''
+    });
 
     const tabs = [
         {
             label: "Profile",
-            component: <Profile />
+            component: Profile,
+            validate: () => {
+
+                let err = {}
+
+                if (!formData.name || formData.name.length < 2) {
+                    err.name = 'Name is required and should be at least 2 characters'
+                }
+
+                if (!formData.age || formData.age < 18) {
+                    err.age = 'Age is required and should be at least 18'
+                }
+                if (!formData.email || formData.email.length < 5) {
+                    err.email = 'Email is required and should be valid'
+                }
+
+                setErrors(err)
+
+                return err.name || err.age || err.email ? false : true
+            }
         },
         {
             label: "Interests",
-            component: <Interests />
+            component: Interests,
+            validate: () => {
+
+                let err = {}
+
+                if (!formData.interest || formData.interest.length === 0) {
+
+                    err.interest = 'Interest is required'
+                }
+
+                setErrors(err)
+
+                return err.interest ? false : true
+            }
         },
         {
             label: "Settings",
-            component: <Settings />
+            component: Settings,
+            validate: () => {
+
+                return true
+
+                // Did not implement any validation for Settings tab yet but still returning true for now because we want to allow navigation
+            }
         },
     ];
 
@@ -26,7 +78,32 @@ const TabForm = () => {
         setActiveTab(index);
     };
 
-    const activeTabComponent = tabs[activeTab]?.component;
+    const handleNextClick = () => {
+
+        const isValid = tabs[activeTab].validate();
+
+        if (isValid) {
+            setActiveTab(prev => prev + 1)
+        }
+
+    }
+
+    const handlePreviousClick = () => {
+
+        const isValid = tabs[activeTab].validate();
+
+        if (isValid) {
+            setActiveTab(prev => prev - 1)
+        }
+    }
+
+    const handleSubmit = () => {
+        console.log(formData);
+    };
+
+    const ActiveTabComponent = tabs[activeTab]?.component;
+
+    console.log(errors)
 
     return (
         <div>
@@ -37,8 +114,37 @@ const TabForm = () => {
             </div>
 
             <div className="tab-body">
-                {activeTabComponent}
+                <ActiveTabComponent data={formData} setFormData={setFormData} errors={errors} />
             </div>
+
+            <div>
+                {
+                    activeTab > 0 && (
+                        <button
+                            onClick={handlePreviousClick}
+                        >
+                            Previous
+                        </button>
+                    )
+                }
+                {
+                    activeTab < tabs.length - 1 && (
+                        <button
+                            onClick={handleNextClick}
+                        >
+                            Next
+                        </button>
+                    )
+                }
+            </div>
+
+            {
+                activeTab === tabs.length - 1 && (
+                    <div>
+                        <button onClick={handleSubmit}>Submit</button>
+                    </div>
+                )
+            }
         </div>
     )
 }

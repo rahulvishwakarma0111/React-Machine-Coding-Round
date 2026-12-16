@@ -29,3 +29,9 @@ body {
   border: 1px solid #ccc;
   min-height: 200px;
 }
+
+.error {
+  color: red;
+  font-size: 12px;
+  display: block;
+}
