@@ -1,4 +1,5 @@
 import TabForm from "./Topics/TabForm/components/TabForm"
+import PaginationData from "./Topics/Pagination"
 
 
 function App() {
@@ -6,7 +7,8 @@ function App() {
 
   return (
     <div className="App">
-      <TabForm />
+      {/* <TabForm /> */}
+      <PaginationData/>
     </div>
   )
 }

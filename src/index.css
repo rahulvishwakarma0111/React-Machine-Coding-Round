@@ -35,3 +35,41 @@ body {
   font-size: 12px;
   display: block;
 }
+
+.product-count {
+  text-align: center;
+}
+
+.product-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.product-card {
+  border: 1px solid #ccc;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 200px;
+  margin: 10px;
+  padding: 10px;
+}
+
+.product-card img {
+  max-width: 200px;
+  height: 200px;
+}
+
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+  
+.page-number{
+  padding: 5px 10px;
+  margin: 2px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
