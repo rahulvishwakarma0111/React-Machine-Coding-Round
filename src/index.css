@@ -73,3 +73,35 @@ body {
   border: 1px solid #ccc;
   cursor: pointer;
 }
+
+.autocomplete-component {
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.autocomplete-input {
+  margin-top: 10px;
+  padding: 5px;
+  width: 400px;
+}
+
+.autocomplete-container {
+  width: 400px;
+  max-height: 400px;
+  overflow-y: auto;
+  margin:auto;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+.autocomplete-item {
+  display: block;
+  padding: 5px;
+  border-bottom: 1px solid #ccc;
+}
+
+.autocomplete-item:hover {
+  background-color: #c0c0c0;
+  cursor: pointer;
+}
