@@ -1,6 +1,7 @@
 import TabForm from "./Topics/TabForm/components/TabForm"
 import PaginationData from "./Topics/Pagination"
 import Autocomplete from "./Topics/Autocomplete"
+import ProgressBarContainer from "./Topics/ProgressBar"
 
 
 function App() {
@@ -10,7 +11,8 @@ function App() {
     <div className="App">
       {/* <TabForm /> */}
       {/* <PaginationData/> */}
-      <Autocomplete />
+      {/* <Autocomplete /> */}
+      <ProgressBarContainer />
     </div>
   )
 }

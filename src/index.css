@@ -105,3 +105,25 @@ body {
   background-color: #c0c0c0;
   cursor: pointer;
 }
+
+.progress-bar-title {
+  font-size: 18px;
+  font-weight: bold;
+  /* margin-bottom: 10px; */
+  text-align: center;
+}
+
+.outer {
+  margin: 10px 0;
+  border: 1px solid #000000;
+  text-align: center;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.inner {
+  background-color: #4caf50;
+  padding: 10px;
+  text-align: right;
+  transition: 0.5s ease-in-out;
+}
