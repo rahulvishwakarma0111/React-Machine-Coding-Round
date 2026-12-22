@@ -2,6 +2,7 @@ import TabForm from "./Topics/TabForm/components/TabForm"
 import PaginationData from "./Topics/Pagination"
 import Autocomplete from "./Topics/Autocomplete"
 import ProgressBarContainer from "./Topics/ProgressBar"
+import OTPInput from "./Topics/OTPInput/OTPInput"
 
 
 function App() {
@@ -12,7 +13,8 @@ function App() {
       {/* <TabForm /> */}
       {/* <PaginationData/> */}
       {/* <Autocomplete /> */}
-      <ProgressBarContainer />
+      {/* <ProgressBarContainer /> */}
+      <OTPInput/>
     </div>
   )
 }
