@@ -66,8 +66,8 @@ body {
   justify-content: center;
   padding: 20px;
 }
-  
-.page-number{
+
+.page-number {
   padding: 5px 10px;
   margin: 2px;
   border: 1px solid #ccc;
@@ -90,7 +90,7 @@ body {
   width: 400px;
   max-height: 400px;
   overflow-y: auto;
-  margin:auto;
+  margin: auto;
   border: 1px solid #ccc;
   text-align: left;
 }
@@ -145,4 +145,40 @@ body {
   font-size: 40px;
   text-align: center;
   margin: 5px;
+}
+
+.chips-heading {
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.chips-container {
+  display: flex;
+  justify-content: center;
+}
+
+.chips-input {
+  margin-top: 10px;
+  padding: 5px;
+  width: 400px;
+}
+
+.container {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.chip {
+  background-color: #c0c0c0;
+  margin: 10px;
+  padding: 5px 10px;
+  border-radius: 16px;
+}
+
+.remove-btn {
+  margin-left: 2px;
+  border-radius: 12px;
+  color: red;
 }

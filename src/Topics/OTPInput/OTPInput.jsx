@@ -53,6 +53,8 @@ const OTPInput = () => {
         // When component gets mounts 1st input box gets focused
     }, [])
 
+    console.log("otpInputArr",otpInputArr);
+
     return (
         <div>
             <p className='heading-otp'>Validate OTP</p>
@@ -67,6 +69,7 @@ const OTPInput = () => {
                                 className='otp-input'
                                 type='text'
                                 key={index}
+                                maxLength={1}
                                 value={otpInputArr[index]}
                                 ref={(input) => (refArr.current[index] = input)}
                                 onChange={(e) => handleOnChange(e.target.value, index)}

@@ -3,6 +3,7 @@ import PaginationData from "./Topics/Pagination"
 import Autocomplete from "./Topics/Autocomplete"
 import ProgressBarContainer from "./Topics/ProgressBar"
 import OTPInput from "./Topics/OTPInput/OTPInput"
+import ChipsInput from "./Topics/ChipsInput"
 
 
 function App() {
@@ -14,7 +15,8 @@ function App() {
       {/* <PaginationData/> */}
       {/* <Autocomplete /> */}
       {/* <ProgressBarContainer /> */}
-      <OTPInput/>
+      {/* <OTPInput/> */}
+      <ChipsInput/>
     </div>
   )
 }
