@@ -12,19 +12,26 @@ const ChipsInput = () => {
 
     const handleKeyDown = (e) => {
 
-        if (e.key === 'Enter') {
+        if (e.key === 'Enter' && inputText.trim() !== "") {
 
             setChips(prev => { return [...prev, inputText] })
             setInputText("");
         }
     }
 
+    // inputText !== "" = Prevent adding empty chips
+    // // inputText.trim() !== "" = Prevent adding chips with only spaces
+
     const handleRemoveChip = (index) => {
 
-        const newArr = chips.splice(index, 1);
-
-        setChips(newArr);
+        const copyChips = [...chips];
+        copyChips.splice(index, 1);
+        setChips(copyChips);
     }
+
+    // Whenever we call Splice method in an array and we give it an index then this array will gets modified and the value from this index will gets removed. Always remember it will modifiy the original array, It will mutate the array 
+
+    // The good way to do this is create a copy array from original array 
 
     console.log("input text", inputText);
     return (
@@ -50,8 +57,8 @@ const ChipsInput = () => {
                                 {chip}
 
                                 <button
-                                className='remove-btn'
-                                onClick={(index) => handleRemoveChip(index)}
+                                    className='remove-btn'
+                                    onClick={() => handleRemoveChip(index)}
                                 >
                                     X
                                 </button>
