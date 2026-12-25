@@ -4,6 +4,7 @@ import Autocomplete from "./Topics/Autocomplete"
 import ProgressBarContainer from "./Topics/ProgressBar"
 import OTPInput from "./Topics/OTPInput/OTPInput"
 import ChipsInput from "./Topics/ChipsInput"
+import AccordianParent from "./Topics/Accordian"
 
 
 function App() {
@@ -16,7 +17,8 @@ function App() {
       {/* <Autocomplete /> */}
       {/* <ProgressBarContainer /> */}
       {/* <OTPInput/> */}
-      <ChipsInput/>
+      {/* <ChipsInput/> */}
+      <AccordianParent/>
     </div>
   )
 }
